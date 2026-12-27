@@ -78,14 +78,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--nav);backdro
 .chip.c2{top:44%;right:-16px;background:linear-gradient(135deg,var(--red),#8f0f1d);animation-delay:-1.6s}
 .chip.c3{bottom:178px;left:-14px;background:linear-gradient(135deg,#ff9d00,#c40f22);animation-delay:-3s}
 @keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
-.globe{position:absolute;width:300px;height:300px;top:58px;left:calc(55% - 150px);opacity:.88;border-radius:50%;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 32% 28%,#a8e6ff 0%,#2e7bff 42%,#0a2a7a 74%,#04102e 100%);border:2px solid rgba(53,214,255,.65);box-shadow:0 0 70px rgba(53,214,255,.35),inset -30px -20px 60px rgba(0,0,24,.55);animation:globeBounce 7s ease-in-out infinite alternate}
-.globe::before{content:"";position:absolute;inset:0;border-radius:50%;background-image:radial-gradient(ellipse 70px 44px at 92px 98px,rgba(46,204,113,.95) 62%,rgba(46,204,113,0) 63%),radial-gradient(ellipse 44px 34px at 58px 122px,rgba(39,174,96,.95) 62%,rgba(39,174,96,0) 63%),radial-gradient(ellipse 40px 30px at 126px 124px,rgba(82,214,140,.92) 62%,rgba(82,214,140,0) 63%),radial-gradient(ellipse 46px 78px at 130px 218px,rgba(39,174,96,.95) 62%,rgba(39,174,96,0) 63%),radial-gradient(ellipse 34px 44px at 104px 182px,rgba(46,204,113,.92) 62%,rgba(46,204,113,0) 63%),radial-gradient(ellipse 76px 46px at 244px 86px,rgba(82,214,140,.92) 62%,rgba(82,214,140,0) 63%),radial-gradient(ellipse 42px 32px at 206px 112px,rgba(46,204,113,.92) 62%,rgba(46,204,113,0) 63%),radial-gradient(ellipse 36px 28px at 284px 110px,rgba(39,174,96,.9) 62%,rgba(39,174,96,0) 63%),radial-gradient(ellipse 52px 70px at 266px 204px,rgba(214,178,94,.85) 62%,rgba(214,178,94,0) 63%),radial-gradient(ellipse 34px 40px at 238px 242px,rgba(46,204,113,.9) 62%,rgba(46,204,113,0) 63%),radial-gradient(ellipse 44px 28px at 192px 276px,rgba(82,214,140,.9) 62%,rgba(82,214,140,0) 63%),radial-gradient(circle 7px at 152px 152px,rgba(255,209,102,1) 62%,rgba(255,209,102,0) 63%);background-size:340px 340px;background-repeat:repeat-x;filter:blur(1.2px) saturate(.82);animation:globeSpin 16s linear infinite}
-.globe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.5),rgba(255,255,255,0) 42%),linear-gradient(transparent 49.4%,rgba(255,255,255,.35) 49.4%,rgba(255,255,255,.35) 50.6%,transparent 50.6%),radial-gradient(circle at 50% 50%,transparent 58%,rgba(2,6,28,.55) 100%);box-shadow:inset -34px -22px 56px rgba(0,0,26,.6),inset 16px 12px 36px rgba(255,255,255,.28)}
-@keyframes globeSpin{to{background-position-x:340px}}
+/* Real Earth: NASA-based equirectangular texture (Solar System Scope, CC BY 4.0) rendered as a rotating 3D globe in WebGL */
+.globe{position:absolute;width:300px;height:300px;top:58px;left:calc(55% - 150px);opacity:.92;pointer-events:none;filter:drop-shadow(0 0 46px rgba(53,160,255,.45));animation:globeBounce 7s ease-in-out infinite alternate}
+.globe canvas{width:100%;height:100%;display:block}
+.globe.fallback{border-radius:50%;overflow:hidden;background:url("assets/earth-texture.jpg") 0 50%/200% 100% repeat-x;box-shadow:inset -34px -22px 56px rgba(0,0,26,.6),inset 16px 12px 36px rgba(255,255,255,.25);animation:globeBounce 7s ease-in-out infinite alternate,globeScroll 40s linear infinite}
+@keyframes globeScroll{to{background-position-x:-600px}}
 @keyframes globeBounce{from{transform:translateX(-36px)}to{transform:translateX(36px)}}
-.globe .lat,.globe .mer{position:absolute;left:50%;transform:translateX(-50%);border:1.5px solid rgba(205,240,255,.45);border-radius:50%;pointer-events:none}
-.globe .lat.eq{width:100%;height:34%;top:33%}.globe .lat.n{width:86%;height:24%;top:11%}.globe .lat.s{width:86%;height:24%;top:65%}
-.globe .mer{top:0;height:100%}.globe .mer.m1{width:34%}.globe .mer.m2{width:66%}.globe .mer.m3{width:0;border-left:1.5px solid rgba(205,240,255,.45);border-right:none;border-top:none;border-bottom:none;border-radius:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* marquee */
 .marquee{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);overflow:hidden;padding:14px 0}
@@ -239,7 +237,7 @@ footer a{color:var(--cyan);font-weight:700}
 <header class="hero" id="top">
   <div class="hero-grid-bg" data-parallax="0.12"></div>
   <div class="wrap hero-in">
-    <div class="globe" aria-hidden="true"><span class="lat n"></span><span class="lat eq"></span><span class="lat s"></span><span class="mer m1"></span><span class="mer m2"></span><span class="mer m3"></span></div>
+    <div class="globe" aria-hidden="true"><canvas id="earthGlobe" width="640" height="640"></canvas></div>
     <div data-parallax="0.05">
       <span class="eyebrow"><span class="live-dot"></span> Trinidad &amp; Tobago · TV Personality · Artiste</span>
       <h1>James<br><span class="stroke">Saunders</span><span class="red">.</span></h1>
@@ -436,7 +434,7 @@ footer a{color:var(--cyan);font-weight:700}
 <footer><div class="wrap foot">
   <div><strong style="color:var(--ink);font-family:Anton,sans-serif;letter-spacing:.04em">JAMES SAUNDERS · JrDYNAMITE</strong>
     <div>TV Personality · Artiste · Moruga, Trinidad &amp; Tobago</div></div>
-  <p class="sources">Sources &amp; credits: Trinidad Express feature “The Man From Moruga”; TTT News “Bless We Land” release; JrDynamite catalogue on Deezer and Apple Music (30-second previews and cover art play/show from Apple Music); photos from TV6 News Sports and TTT's NOW. All video embeds play from the original channels.</p>
+  <p class="sources">Sources &amp; credits: Trinidad Express feature “The Man From Moruga”; TTT News “Bless We Land” release; JrDynamite catalogue on Deezer and Apple Music (30-second previews and cover art play/show from Apple Music); photos from TV6 News Sports and TTT's NOW. All video embeds play from the original channels. Earth globe texture: <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a> (NASA-based), CC BY 4.0.</p>
 </div></footer>
 
 <script>
@@ -632,6 +630,85 @@ document.getElementById("downloadKit").addEventListener("click",function(){
   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   msg.textContent="✓ Press one-sheet downloaded.";
 });
+})();
+</script>
+
+<script>
+/* Rotating 3D Earth globe (WebGL sphere + real equirectangular texture) */
+(function(){
+  var cv=document.getElementById("earthGlobe"); if(!cv) return;
+  var wrap=cv.parentElement;
+  function fallback(){ wrap.classList.add("fallback"); cv.remove(); }
+  var gl=cv.getContext("webgl",{alpha:true,antialias:true})||cv.getContext("experimental-webgl");
+  if(!gl){ fallback(); return; }
+  var vs="attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}";
+  var fs=[
+   "precision highp float;varying vec2 v;uniform sampler2D tex;uniform float t;",
+   "void main(){",
+   " vec2 uv=v; float r2=dot(uv,uv);",
+   " if(r2>1.0){",
+   "   float glow=smoothstep(1.18,1.0,sqrt(r2))*0.35;",
+   "   gl_FragColor=vec4(vec3(0.25,0.6,1.0)*glow,glow); return; }",
+   " float z=sqrt(1.0-r2);",
+   " vec3 n=vec3(uv.x,uv.y,z);",
+   /* axial tilt ~ -12deg for a natural look */
+   " float ca=cos(-0.21),sa=sin(-0.21);",
+   " n=vec3(n.x,ca*n.y-sa*n.z,sa*n.y+ca*n.z);",
+   /* rotate around Y over time; start facing the Americas/Caribbean */
+   " float rot=2.35+t*0.045;",
+   " float cr=cos(rot),sr=sin(rot);",
+   " vec3 m=vec3(cr*n.x+sr*n.z,n.y,-sr*n.x+cr*n.z);",
+   " float lon=atan(m.x,m.z);",
+   " float lat=asin(clamp(m.y,-1.0,1.0));",
+   " vec2 tuv=vec2(0.5+lon/6.2831853,0.5-lat/3.14159265);",
+   " vec3 col=texture2D(tex,tuv).rgb;",
+   /* sunlight from upper-left + night-side shading */
+   " vec3 light=normalize(vec3(-0.55,0.45,0.75));",
+   " float diff=max(dot(normalize(vec3(uv.x,uv.y,z)),light),0.0);",
+   " col*=0.38+0.72*diff;",
+   /* atmosphere rim */
+   " float rim=pow(1.0-z,2.6);",
+   " col+=vec3(0.3,0.62,1.0)*rim*0.85;",
+   " gl_FragColor=vec4(col,1.0);",
+   "}"].join("\n");
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){return null;} return s;}
+  var vsh=sh(gl.VERTEX_SHADER,vs), fsh=sh(gl.FRAGMENT_SHADER,fs);
+  if(!vsh||!fsh){ fallback(); return; }
+  var prog=gl.createProgram();gl.attachShader(prog,vsh);gl.attachShader(prog,fsh);gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ fallback(); return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uT=gl.getUniformLocation(prog,"t");
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  var img=new Image();
+  img.onload=function(){
+    var tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    var start=performance.now(),visible=true;
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(e){visible=e[0].isIntersecting;},{threshold:0.02}).observe(wrap);
+    }
+    (function frame(now){
+      requestAnimationFrame(frame);
+      if(!visible||document.hidden) return;
+      gl.viewport(0,0,cv.width,cv.height);
+      gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uT,(now-start)/1000);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    })(start);
+  };
+  img.onerror=fallback;
+  img.src="assets/earth-texture.jpg";
 })();
 </script>
 </body>
