@@ -78,8 +78,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--nav);backdro
 .chip.c2{top:44%;right:-16px;background:linear-gradient(135deg,var(--red),#8f0f1d);animation-delay:-1.6s}
 .chip.c3{bottom:178px;left:-14px;background:linear-gradient(135deg,#ff9d00,#c40f22);animation-delay:-3s}
 @keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
-.ring{position:absolute;width:340px;height:340px;border:2px dashed rgba(53,214,255,.5);border-radius:50%;top:-70px;right:-90px;animation:spin 26s linear infinite;pointer-events:none}
-.ring::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--gold);top:18px;left:52px;box-shadow:0 0 24px var(--gold)}
+.globe{position:absolute;width:300px;height:300px;top:58px;left:calc(55% - 150px);opacity:.88;border-radius:50%;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 32% 28%,#a8e6ff 0%,#2e7bff 42%,#0a2a7a 74%,#04102e 100%);border:2px solid rgba(53,214,255,.65);box-shadow:0 0 70px rgba(53,214,255,.35),inset -30px -20px 60px rgba(0,0,24,.55);animation:globeBounce 7s ease-in-out infinite alternate}
+.globe::before{content:"";position:absolute;inset:0;border-radius:50%;background-image:radial-gradient(ellipse 70px 44px at 92px 98px,rgba(46,204,113,.95) 62%,rgba(46,204,113,0) 63%),radial-gradient(ellipse 44px 34px at 58px 122px,rgba(39,174,96,.95) 62%,rgba(39,174,96,0) 63%),radial-gradient(ellipse 40px 30px at 126px 124px,rgba(82,214,140,.92) 62%,rgba(82,214,140,0) 63%),radial-gradient(ellipse 46px 78px at 130px 218px,rgba(39,174,96,.95) 62%,rgba(39,174,96,0) 63%),radial-gradient(ellipse 34px 44px at 104px 182px,rgba(46,204,113,.92) 62%,rgba(46,204,113,0) 63%),radial-gradient(ellipse 76px 46px at 244px 86px,rgba(82,214,140,.92) 62%,rgba(82,214,140,0) 63%),radial-gradient(ellipse 42px 32px at 206px 112px,rgba(46,204,113,.92) 62%,rgba(46,204,113,0) 63%),radial-gradient(ellipse 36px 28px at 284px 110px,rgba(39,174,96,.9) 62%,rgba(39,174,96,0) 63%),radial-gradient(ellipse 52px 70px at 266px 204px,rgba(214,178,94,.85) 62%,rgba(214,178,94,0) 63%),radial-gradient(ellipse 34px 40px at 238px 242px,rgba(46,204,113,.9) 62%,rgba(46,204,113,0) 63%),radial-gradient(ellipse 44px 28px at 192px 276px,rgba(82,214,140,.9) 62%,rgba(82,214,140,0) 63%),radial-gradient(circle 7px at 152px 152px,rgba(255,209,102,1) 62%,rgba(255,209,102,0) 63%);background-size:340px 340px;background-repeat:repeat-x;filter:blur(1.2px) saturate(.82);animation:globeSpin 16s linear infinite}
+.globe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.5),rgba(255,255,255,0) 42%),linear-gradient(transparent 49.4%,rgba(255,255,255,.35) 49.4%,rgba(255,255,255,.35) 50.6%,transparent 50.6%),radial-gradient(circle at 50% 50%,transparent 58%,rgba(2,6,28,.55) 100%);box-shadow:inset -34px -22px 56px rgba(0,0,26,.6),inset 16px 12px 36px rgba(255,255,255,.28)}
+@keyframes globeSpin{to{background-position-x:340px}}
+@keyframes globeBounce{from{transform:translateX(-36px)}to{transform:translateX(36px)}}
+.globe .lat,.globe .mer{position:absolute;left:50%;transform:translateX(-50%);border:1.5px solid rgba(205,240,255,.45);border-radius:50%;pointer-events:none}
+.globe .lat.eq{width:100%;height:34%;top:33%}.globe .lat.n{width:86%;height:24%;top:11%}.globe .lat.s{width:86%;height:24%;top:65%}
+.globe .mer{top:0;height:100%}.globe .mer.m1{width:34%}.globe .mer.m2{width:66%}.globe .mer.m3{width:0;border-left:1.5px solid rgba(205,240,255,.45);border-right:none;border-top:none;border-bottom:none;border-radius:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* marquee */
 .marquee{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);overflow:hidden;padding:14px 0}
@@ -204,6 +210,7 @@ footer a{color:var(--cyan);font-weight:700}
 .sources{font-size:14px;max-width:640px}
 @media(max-width:900px){
   .hero{padding-top:118px}.hero-in{grid-template-columns:1fr;gap:34px}
+  .globe{width:250px;height:250px;left:calc(50% - 125px);top:auto;bottom:360px;opacity:.85}
   .portrait img{height:440px}.chip.c1{left:12px}.chip.c2{right:12px}.chip.c3{left:12px}
   .worlds,.bio,.disc{grid-template-columns:1fr}.world{min-height:440px}.vs{display:none}
   .bio-photo{position:static}.bio-photo img{height:380px}
@@ -232,6 +239,7 @@ footer a{color:var(--cyan);font-weight:700}
 <header class="hero" id="top">
   <div class="hero-grid-bg" data-parallax="0.12"></div>
   <div class="wrap hero-in">
+    <div class="globe" aria-hidden="true"><span class="lat n"></span><span class="lat eq"></span><span class="lat s"></span><span class="mer m1"></span><span class="mer m2"></span><span class="mer m3"></span></div>
     <div data-parallax="0.05">
       <span class="eyebrow"><span class="live-dot"></span> Trinidad &amp; Tobago · TV Personality · Artiste</span>
       <h1>James<br><span class="stroke">Saunders</span><span class="red">.</span></h1>
@@ -250,7 +258,6 @@ footer a{color:var(--cyan);font-weight:700}
       </div>
     </div>
     <div class="stage" data-parallax="-0.04">
-      <div class="ring" aria-hidden="true"></div>
       <div class="portrait" data-tilt="9">
         <img src="assets/studio-purple.jpg" alt="James Saunders presenting in a television studio in a dark suit and purple shirt">
         <div class="portrait-cap"><span>ON AIR · ON STAGE · ON MISSION</span><b>The Man From Moruga</b></div>
