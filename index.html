@@ -73,10 +73,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--nav);backdro
 .portrait-cap{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:#fff;transform:translateZ(46px)}
 .portrait-cap b{font-family:Anton,sans-serif;font-size:30px;font-weight:400;text-transform:uppercase;display:block;line-height:1}
 .portrait-cap span{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.2em;color:#bcd2ff}
-.chip{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;padding:10px 14px;border-radius:999px;color:#fff;box-shadow:0 16px 34px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
-.chip.c1{top:26px;left:-18px;background:linear-gradient(135deg,var(--blue),#123a9e)}
-.chip.c2{top:44%;right:-16px;background:linear-gradient(135deg,var(--red),#8f0f1d);animation-delay:-1.6s}
-.chip.c3{bottom:178px;left:-14px;background:linear-gradient(135deg,#ff9d00,#c40f22);animation-delay:-3s}
 @keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
 /* Real Earth: NASA-based equirectangular texture (Solar System Scope, CC BY 4.0) rendered as a rotating 3D globe in WebGL */
 .globe{position:absolute;width:300px;height:300px;top:58px;left:calc(55% - 150px);opacity:.92;pointer-events:none;filter:drop-shadow(0 0 46px rgba(53,160,255,.45));animation:globeBounce 7s ease-in-out infinite alternate}
@@ -209,7 +205,7 @@ footer a{color:var(--cyan);font-weight:700}
 @media(max-width:900px){
   .hero{padding-top:118px}.hero-in{grid-template-columns:1fr;gap:34px}
   .globe{width:250px;height:250px;left:calc(50% - 125px);top:auto;bottom:360px;opacity:.85}
-  .portrait img{height:440px}.chip.c1{left:12px}.chip.c2{right:12px}.chip.c3{left:12px}
+  .portrait img{height:440px}
   .worlds,.bio,.disc{grid-template-columns:1fr}.world{min-height:440px}.vs{display:none}
   .bio-photo{position:static}.bio-photo img{height:380px}
   .vinyl-stage{position:static}
@@ -260,9 +256,6 @@ footer a{color:var(--cyan);font-weight:700}
         <img src="assets/studio-purple.jpg" alt="James Saunders presenting in a television studio in a dark suit and purple shirt">
         <div class="portrait-cap"><span>ON AIR · ON STAGE · ON MISSION</span><b>The Man From Moruga</b></div>
       </div>
-      <span class="chip c1">TV PERSONALITY</span>
-      <span class="chip c2">JrDYNAMITE ♪</span>
-      <span class="chip c3">MORUGA → THE WORLD</span>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
